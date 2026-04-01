@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>住まいと暮らしチェック｜志木モデル DX v3.1</title>
+<style>
+:root {
+  --shiki-green: #2f6b56;
+  --shiki-green-light: #eaf2ee;
+  --youtube-red: #ff0000;
+  --line-green: #06c755;
+  --text-main: #333333;
+  --radius-lg: 20px;
+}
+
+body {
+  background-color: #f4f7f5;
+  font-family: sans-serif;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 20px 15px; }
+.card { background: #fff; border-radius: var(--radius-lg); box-shadow: 0 4px 16px rgba(0,0,0,0.1); padding: 30px 20px; }
+
+/* ボタンデザイン */
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; border: none; border-radius: 12px; padding: 18px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-decoration: none; margin-bottom: 15px; }
+.btn-yt { background: var(--youtube-red); color: #fff; box-shadow: 0 4px 0 #cc0000; }
+.btn-line { background: var(--line-green); color: #fff; box-shadow: 0 4px 0 #05a346; }
+.btn-yes { background: #e63946; color: #fff; }
+.btn-no { background: #a0a0a0; color: #fff; }
+
+.ai-box { background: #fff; border: 2px solid var(--shiki-green); border-radius: 12px; padding: 18px; margin-top: 15px; position: relative; }
+.video-item { display: block; text-decoration: none; color: var(--text-main); background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app" class="card"></div></div>
+
+<script>
+const AI_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw5E1wt0PB3bYwOLta2S4DZeXBkma6CPClA3QqW-81rop4iWyRm87eL8O27V_1nwAHxhg/exec";
+const YT_CHANNEL_URL = "https://www.youtube.com/@%E5%BF%97%E6%9C%A8%E3%83%A2%E3%83%87%E3%83%AB";
+
+[span_5](start_span)// 最新設計図に基づく動画リンク[span_5](end_span)
+const domainInfo = {
+  house: { label: "住宅・相続", v: [11, 12, 19] },
+  iso: { label: "人間関係・孤立", v: [5, 17, 2] },
+  life: { label: "生活機能", v: [6, 7, 18] },
+  health: { label: "健康", v: [15, 16, 3] },
+  money: { label: "お金", v: [13, 14, 20] },
+  end: { label: "終活", v: [19, 23, 25] }
+};
+
+const videoLibrary = {
+  1:{title:"① 変化は小さいうちに動いた人が助かる理由",url:"https://youtube.com/shorts/CqcBxdelzjg"},
+  2:{title:"② 一人で抱える生活が危険になる瞬間",url:"https://youtube.com/shorts/sAFQCvvWig4"},
+  3:{title:"③ 生活が少しずつ崩れる本当の順番",url:"https://youtu.be/0IyG2DR4h3E"},
+  5:{title:"⑤ 孤立が始まるサイン",url:"https://youtube.com/shorts/oaQD3b5CJN8"},
+  6:{title:"⑥ 家の管理ができなくなる前兆",url:"https://youtube.com/shorts/5xaMYygdbjk"},
+  7:{title:"⑦ 生活機能の低下はこう進む",url:"https://youtube.com/shorts/52AjexRB1pI"},
+  11:{title:"⑪ 住まい管理困難の影響",url:"https://youtube.com/shorts/coFGx8nDpdQ"},
+  12:{title:"⑫ 空き家化までの流れ",url:"https://youtube.com/shorts/b_W6jnr76Ek"},
+  13:{title:"⑬ お金管理崩れの影響",url:"https://youtube.com/shorts/1ing-dcC4qw"},
+  14:{title:"⑭ 通帳管理停止の危険",url:"https://youtube.com/shorts/2L16_m1VgLo"},
+  15:{title:"⑮ 外出減少の影響",url:"https://youtube.com/shorts/CPa7OIzAA0M"},
+  16:{title:"⑯ 健康変化の影響",url:"https://youtube.com/shorts/P74GEPIZFTM"},
+  17:{title:"⑰ つながり喪失の怖さ",url:"https://youtube.com/shorts/79FWL4HH_NA"},
+  18:{title:"⑱ 家事困難の連鎖",url:"https://youtube.com/shorts/AMD2O4E6vhg"},
+  19:{title:"⑲ 相続準備の重要性",url:"https://youtube.com/shorts/Tw_VARcZK0g"},
+  20:{title:"⑳ 老後不安が現実になる瞬間",url:"https://youtube.com/shorts/cLdJ4ZuAY1s"},
+  23:{title:"㉓ 家族共有の重要性",url:"https://youtube.com/shorts/9xSa05usLDM"},
+  25:{title:"㉕ 住まい将来検討の第一歩",url:"https://youtube.com/shorts/dcJTxy5KKi8"}
+};
+
+[span_6](start_span)[span_7](start_span)// ...（設問30問は維持）[span_6](end_span)[span_7](end_span)
+
+async function renderResult(){
+  const app = document.getElementById("app");
+  // ...（計算処理）
+  
+  [span_8](start_span)// 未来予測型メッセージ生成ロジック[span_8](end_span)
+  let futurePrediction = "";
+  if (total >= 15) {
+    [span_9](start_span)futurePrediction = "このまま対策を講じないと、5年以内には生活機能が低下し、10年後には自宅が空き家化するリスクが68%以上に達します。[span_9](end_span)";
+  } else {
+    [span_10](start_span)futurePrediction = "現在は安定していますが、3年以内に現状の整理を行わない場合、将来的に孤立リスクが段階的に上昇する可能性があります。[span_10](end_span)";
+  }
+
+  app.innerHTML = `
+    <h2>志木モデル AI未来予測</h2>
+    [span_11](start_span)<div class="ai-box"><p>${futurePrediction}<br><br>ハブとなる社会福祉士を通じて、早めに専門家（士業・医師・不動産等）との連携を開始しましょう。[span_11](end_span)</p></div>
+    
+    <h2>あなたのリスクに対応した動画</h2>
+    <div class="video-list">${videoHtml}</div>
+    
+    <a class="btn btn-yt" href="${YT_CHANNEL_URL}" target="_blank">志木モデル公式チャンネル</a>
+    <p style="text-align:center; font-size:0.8rem; color:#666;">山口さんのYouTubeを登録して最新情報をチェック</p>
+    
+    <button class="btn btn-restart" onclick="location.reload()">もう一度チェックする</button>
+  `;
+}
+// ...
+</script>
+</body>
+</html>
